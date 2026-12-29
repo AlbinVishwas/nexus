@@ -10,9 +10,9 @@
 
 | Role | Person | Email | What they do |
 |---|---|---|---|
-| 🏛️ Host (NGO) | **Niraj** | `nirajvaidya32@gmail.com` | Raises the ticket, advances phases, uploads proof |
-| 💰 FUNDS Contributor | **Albin** | `albinvishwas7@gmail.com` | Pledges money toward the ticket |
-| 🏭 MANUFACTURING Contributor | **Dhrupad** | `dhrupadrajpurohit@gmail.com` | Pledges desk production capacity. Also runs admin commands. |
+| 🏛️ Host (NGO) | **Niraj** | `host@example.com` | Raises the ticket, advances phases, uploads proof |
+| 💰 FUNDS Contributor | **Albin** | `funds@example.com` | Pledges money toward the ticket |
+| 🏭 MANUFACTURING Contributor | **Dhrupad** | `admin@example.com` | Pledges desk production capacity. Also runs admin commands. |
 
 ## Ground rules
 
@@ -53,7 +53,7 @@ in the app — type the URL.)
 
 ### Step 2 — Sign in with Google
 
-Click **Sign in with Google** → pick `dhrupadrajpurohit@gmail.com`.
+Click **Sign in with Google** → pick `admin@example.com`.
 The page bootstraps your `PLATFORM_ADMIN` claim automatically (you'll
 see "setting up admin claim…" briefly), then shows pending orgs live.
 
