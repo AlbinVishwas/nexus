@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nexus
 
-## Getting Started
+A verified organisation-to-organisation resource allocation platform. NGOs and organisations raise tickets for what they need, AI-assisted matching recommends contributors with the right resources, and every delivery is tracked with proof until it closes.
 
-First, run the development server:
+**Team project.** This is my fork of [dhrupad777/Nexus](https://github.com/dhrupad777/Nexus).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## How it works
+
+| Step | What happens |
+| --- | --- |
+| 1. Onboard | An organisation signs up and an admin approves it. |
+| 2. List or request | Organisations list resources, or raise a ticket describing a need. |
+| 3. Match | Gemini embeddings match tickets to suitable resources and show them on each contributor's dashboard. |
+| 4. Pledge | Contributors pledge against a need and the host approves or rejects each pledge. |
+| 5. Deliver | The host uploads photo proof and contributors sign off. |
+| 6. Close | The ticket closes after every contributor signs off, inventory is updated and badges are issued. |
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
+| Auth and data | Firebase Auth, Cloud Firestore, Firebase Storage |
+| Backend | Firebase Cloud Functions |
+| AI | Gemini API (onboarding chat and semantic embeddings) |
+| Testing | Vitest with the Firebase emulators |
+
+## Project structure
+
+```
+app/          Next.js pages and routes
+components/   Shared UI components
+functions/    Cloud Functions: callables, triggers and scheduled jobs
+lib/          Schemas, auth and shared utilities
+scripts/      Seed and admin scripts
+tests/rules/  Firestore security rules tests
+docs/         Architecture, diagrams and test guides
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You need Node.js, the Firebase CLI and your own Firebase project, with its settings in `.env.local`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run emu        # Firebase emulators
+npm run emu:rules  # security rules tests
+```
 
-## Learn More
+## Documentation
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See the [architecture](docs/ARCHITECTURE_DIAGRAM.md) and the [flow and use case diagrams](docs/PROJECT_DIAGRAMS.md).
